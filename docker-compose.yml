@@ -1,0 +1,49 @@
+# Docker Compose Configuration for LLM Time Series Prediction
+# =============================================================
+# This file provides an easy way to run experiments using Docker Compose.
+
+version: '3.8'
+
+services:
+  # Main experiments service
+  experiments:
+    build: .
+    image: llm-prediction:latest
+    container_name: llm-prediction-experiments
+    volumes:
+      - ./results:/workspace/results
+      - ./datasets:/workspace/datasets:ro
+      - ./llama/models:/workspace/llama/models:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    stdin_open: true
+    tty: true
+    command: /bin/bash -c "python3 scripts/run_chronos.py && python3 scripts/run_llama.py --mode zero-shot"
+
+# Usage:
+# ======
+#
+# Build the image:
+#   docker-compose build
+#
+# Run both experiments (Chronos + Lag-Llama zero-shot):
+#   docker-compose run --rm experiments
+#
+# Run only Chronos:
+#   docker-compose run --rm experiments python3 scripts/run_chronos.py
+#
+# Run only Lag-Llama (zero-shot):
+#   docker-compose run --rm experiments python3 scripts/run_llama.py --mode zero-shot
+#
+# Run only Lag-Llama (fine-tuned):
+#   docker-compose run --rm experiments python3 scripts/run_llama.py --mode fine-tuned --epochs 50
+#
+# Run specific datasets:
+#   docker-compose run --rm experiments python3 scripts/run_chronos.py --datasets climate gdp
+#
+# Interactive shell:
+#   docker-compose run --rm experiments /bin/bash
+#
+# Clean up:
+#   docker-compose down
+

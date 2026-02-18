@@ -1,0 +1,51 @@
+# Chronos Time Series Forecasting - Python Dependencies
+# =======================================================
+# This file lists all Python dependencies required for the Chronos model.
+# Install with: pip install -r requirements.txt
+
+# Core Dependencies
+# -----------------
+numpy>=1.24.0,<2.0.0
+pandas>=2.0.0
+torch>=2.0.0
+transformers>=4.30.0
+accelerate>=0.20.0
+
+# Chronos Model
+# -------------
+# NOTE: Chronos is installed from the cloned git repository, not from PyPI.
+# The bootstrap script clones it to chronos/aws_chronos/ and installs with:
+#   pip install -e chronos/aws_chronos[all]
+# 
+# If installing manually (e.g., in CI), you can use:
+#   pip install git+https://github.com/amazon-science/chronos-forecasting.git
+# Or install from the cloned directory:
+#   pip install -e chronos/aws_chronos[all]
+
+# GluonTS (for data processing)
+# ------------------------------
+gluonts>=0.14.0
+
+# Training & Fine-tuning
+# ----------------------
+tensorboard>=2.13.0
+pytorch-lightning>=2.0.0
+
+# Configuration & Utilities
+# --------------------------
+pyyaml>=6.0
+typer>=0.9.0
+
+# Optional but recommended
+# ------------------------
+# For GPU support (install CUDA-specific version)
+# torch==2.0.0+cu118  # Example for CUDA 11.8
+# torchvision==0.15.0+cu118
+
+# Development Dependencies (optional)
+# -----------------------------------
+# pytest>=7.3.0
+# black>=23.0.0
+# flake8>=6.0.0
+# mypy>=1.3.0
+

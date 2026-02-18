@@ -1,0 +1,51 @@
+# Lag-Llama Time Series Forecasting - Python Dependencies
+# =========================================================
+# This file lists all Python dependencies required for the Lag-Llama model.
+# Install with: pip install -r requirements.txt
+
+# Core Dependencies
+# -----------------
+numpy>=1.24.0,<2.0.0
+pandas>=2.0.0
+torch>=2.0.0
+
+# GluonTS (required for Lag-Llama)
+# ---------------------------------
+gluonts>=0.14.0
+
+# PyTorch Lightning (for training)
+# --------------------------------
+pytorch-lightning>=2.0.0
+
+# Additional Time Series Tools
+# -----------------------------
+# statsmodels>=0.14.0  # For statistical models (optional)
+
+# Lag-Llama Specific
+# ------------------
+# The Lag-Llama model should be installed from its repository:
+# pip install git+https://github.com/time-series-foundation-models/lag-llama.git
+
+# Configuration & Utilities
+# --------------------------
+pyyaml>=6.0
+
+# Optional but recommended
+# ------------------------
+# For GPU support (install CUDA-specific version)
+# torch==2.0.0+cu118  # Example for CUDA 11.8
+# torchvision==0.15.0+cu118
+
+# Development Dependencies (optional)
+# -----------------------------------
+# pytest>=7.3.0
+# black>=23.0.0
+# flake8>=6.0.0
+# mypy>=1.3.0
+
+# Note: The Lag-Llama model checkpoint (lag-llama.ckpt) should be placed in:
+# llama/models/lag-llama.ckpt
+# 
+# You can download it from the official Lag-Llama repository or your
+# training runs.
+
