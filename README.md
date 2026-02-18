@@ -1,7 +1,9 @@
-# Previsão de Séries Temporais com LLMs Foundation
+# Automação de Experimentos Com TSFMs Para Series Temporais
 
 **Título do TCC:** Automação de Experimentos Envolvendo Aplicação de Modelos Fundamentais de LLMs para Previsão de Séries Temporais em Cenários de Dados Escassos
+
 **Alunos:** Matheus de Souza Figueiredo
+
 **Semestre de Defesa:** 2025-2
 
 [PDF do TCC](tcc.pdf)
